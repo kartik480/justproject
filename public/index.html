@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Private Vault · Withdrawals</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main id="loginView" class="login-wrap">
+    <section class="login-card glass">
+      <div class="brand-mark">V</div><p class="eyebrow">PRIVATE OWNER CONSOLE</p>
+      <h1>Welcome back.</h1><p class="muted">Sign in to access your private withdrawal ledger.</p>
+      <form id="loginForm">
+        <label>Username<input name="username" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary full" type="submit">Unlock dashboard <span>↗</span></button>
+        <p id="loginError" class="error"></p>
+      </form>
+      <div class="secure-note"><span class="dot"></span> OWNER ACCESS ONLY · SESSION PROTECTED</div>
+    </section>
+  </main>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar glass">
+      <div class="brand"><div class="brand-mark small">V</div><div><b>PRIVATE VAULT</b><small>OWNER CONSOLE</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav active" data-page="overview">◫ <span>Overview</span></button>
+      <button class="nav" data-page="withdrawals">↗ <span>Withdrawals</span></button>
+      <button class="nav" data-page="activity">◷ <span>Activity log</span></button>
+      <div class="sidebar-bottom"><div class="owner-chip"><span class="avatar">O</span><div><b id="ownerName">Owner</b><small>Administrator</small></div></div><button id="logoutBtn" class="logout">Sign out ↗</button></div>
+    </aside>
+    <section class="main-area">
+      <header class="topbar"><div><p class="eyebrow">YOUR PRIVATE WORKSPACE</p><h2 id="pageTitle">Overview</h2></div><div class="top-right"><span class="live-pill"><i></i> PRIVATE SESSION</span><span class="date" id="today"></span></div></header>
+      <section id="overviewPage" class="page">
+        <div class="welcome-row"><div><h1>Your money. <em>Your control.</em></h1><p class="muted">A private ledger for tracking and managing withdrawal activity.</p></div><button class="primary" id="newWithdrawalBtn">＋ New withdrawal</button></div>
+        <div class="stats">
+          <article class="stat-card glass"><span class="stat-icon">▤</span><p>Total records</p><strong id="statTotal">0</strong><small>All withdrawal entries</small></article>
+          <article class="stat-card glass"><span class="stat-icon amber">◷</span><p>Pending review</p><strong id="statPending">0</strong><small>Awaiting your decision</small></article>
+          <article class="stat-card glass"><span class="stat-icon blue">↗</span><p>Approved</p><strong id="statApproved">0</strong><small>Ready for processing</small></article>
+          <article class="stat-card glass"><span class="stat-icon green">₹</span><p>Total marked paid</p><strong id="statPaid">₹0.00</strong><small>Recorded as completed</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel glass"><div class="panel-head"><div><p class="eyebrow">LATEST ACTIVITY</p><h3>Recent withdrawals</h3></div><button class="text-btn" data-goto="withdrawals">View all ↗</button></div><div id="recentList" class="table-wrap"></div></article>
+          <article class="panel qr-panel glass"><div class="panel-head"><div><p class="eyebrow">PAYMENT DESTINATION</p><h3>Your withdrawal QR</h3></div><span class="qr-tag">SAVED</span></div><div class="qr-frame"><img id="qrImage" alt="Configured withdrawal QR code" onerror="this.style.display='none';document.getElementById('qrMissing').classList.remove('hidden')"><p id="qrMissing" class="muted hidden">QR image not found. Add withdrawal-qr.webp to the private folder.</p></div><p class="muted qr-caption">Scan with a supported UPI app to view the payment destination. Verify recipient details in your payment app before sending.</p></article>
+        </div>
+      </section>
+      <section id="withdrawalsPage" class="page hidden">
+        <div class="toolbar"><div><h1>Withdrawal ledger</h1><p class="muted">Sequential IDs are generated automatically and never manually assigned.</p></div><button class="primary" id="newWithdrawalBtn2">＋ Add record</button></div>
+        <div class="panel glass"><div class="filters"><input id="searchInput" placeholder="Search ID or recipient…"><select id="statusFilter"><option value="">All statuses</option><option>PENDING</option><option>APPROVED</option><option>PAID</option><option>REJECTED</option></select></div><div id="allList" class="table-wrap"></div></div>
+      </section>
+      <section id="activityPage" class="page hidden"><div class="toolbar"><div><h1>Activity log</h1><p class="muted">Recent owner actions recorded by the backend.</p></div></div><div class="panel glass"><div id="auditList" class="table-wrap"></div></div></section>
+      <footer>PRIVATE VAULT <span>·</span> LOCAL OWNER CONSOLE <span>·</span> Keep your credentials private</footer>
+    </section>
+  </div>
+
+  <div id="modal" class="modal hidden"><div class="modal-card glass"><button class="close" id="closeModal">×</button><p class="eyebrow">NEW LEDGER ENTRY</p><h2>Create withdrawal</h2><p class="muted">This creates a tracking record. It does not send money automatically.</p><form id="withdrawalForm"><label>Amount (₹)<input name="amount" type="number" min="0.01" max="10000000" step="0.01" required placeholder="0.00"></label><label>Recipient / account label<input name="recipient_label" maxlength="120" required placeholder="e.g. Personal UPI"></label><label>Notes <span class="muted">(optional)</span><textarea name="notes" maxlength="2000" rows="3" placeholder="Add a note…"></textarea></label><button class="primary full" type="submit">Create withdrawal record ↗</button><p id="formError" class="error"></p></form></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body></html>

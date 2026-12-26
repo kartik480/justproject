@@ -1,0 +1,36 @@
+CREATE DATABASE IF NOT EXISTS private_withdrawals
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE private_withdrawals;
+
+CREATE TABLE IF NOT EXISTS admins (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(80) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS withdrawals (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  amount DECIMAL(12,2) NOT NULL,
+  recipient_label VARCHAR(120) NOT NULL,
+  payment_reference VARCHAR(120) NULL,
+  notes TEXT NULL,
+  status ENUM('PENDING','APPROVED','PAID','REJECTED') NOT NULL DEFAULT 'PENDING',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE INDEX uq_withdrawals_payment_reference (payment_reference),
+  INDEX idx_withdrawals_created_at (created_at),
+  INDEX idx_withdrawals_status (status)
+);
+
+CREATE TABLE IF NOT EXISTS audit_logs (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  admin_id BIGINT UNSIGNED NULL,
+  action VARCHAR(80) NOT NULL,
+  withdrawal_id BIGINT UNSIGNED NULL,
+  details JSON NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_audit_admin FOREIGN KEY (admin_id) REFERENCES admins(id) ON DELETE SET NULL,
+  INDEX idx_audit_created_at (created_at)
+);
